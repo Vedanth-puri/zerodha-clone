@@ -7,12 +7,13 @@ const Holdings = () => {
 
   const [allHoldings, setAllHoldings] = useState([]);
 
-  useEffect(()=>{
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
+  useEffect(() => {
+  axios.get(`${process.env.REACT_APP_API_URL}/allHoldings`)
+    .then((res) => {
       setAllHoldings(res.data);
       console.log("Donee !");
-    })
-  }, [])
+    });
+}, []);
 
   const labels = allHoldings.map((subarray) => subarray["name"]);
    const data = {

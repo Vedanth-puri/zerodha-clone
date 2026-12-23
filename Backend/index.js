@@ -15,12 +15,19 @@ const url = process.env.MONGO_URL;
 
 app.listen(PORT, () => {
   console.log("App Started");
-  mongoose.connect(url);
-  console.log("DB Connected");
+  mongoose.connect(url)
+  .then(() => {
+    console.log("MongoDB Connected");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.log("MongoDB connection failed:", err);
+  });
 });
 
-app.use(cors());
-app.use(bodyParser.json());
 
 // app.get("/addPositions", async (req, res) => {
 //   let tempPositions = [
@@ -62,6 +69,9 @@ app.use(bodyParser.json());
 //   });
 //   res.send("Done Bro..!");
 // });
+
+app.use(cors());
+app.use(bodyParser.json());
 
 app.get("/allHoldings", async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
